@@ -51,7 +51,13 @@ export async function onRequestGet({params, env}) {
   if (!target) return json({message: 'Unsupported request'}, 400);
 
   try {
-    const upstream = await fetch(target, {headers: {'X-Api-Key': env.NEWS_API_KEY}});
+    // NewsAPI từ chối yêu cầu không có User-Agent (trước đây User-Agent của trình duyệt được chuyển tiếp).
+    const upstream = await fetch(target, {
+      headers: {
+        'X-Api-Key': env.NEWS_API_KEY,
+        'User-Agent': 'news-hub (https://news-hub.pages.dev)',
+      },
+    });
     const data = await upstream.json();
     return json(data, upstream.status, {
       'Cache-Control': upstream.ok ? `public, max-age=${CACHE_SECONDS}` : 'no-store',
