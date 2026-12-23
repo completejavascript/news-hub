@@ -1,21 +1,10 @@
-import type {AxiosRequestHeaders, AxiosResponse, InternalAxiosRequestConfig} from 'axios';
+import type {AxiosResponse} from 'axios';
 import axios from 'axios';
 
-import {API_KEY, HOST_API} from '@/config';
+import {HOST_API} from '@/config';
 
 const axiosInstance = axios.create({
   baseURL: HOST_API,
-});
-
-axiosInstance.interceptors.request.use((request: InternalAxiosRequestConfig) => {
-  if (request.headers) {
-    request.headers.Authorization = API_KEY;
-  } else {
-    request.headers = {
-      Authorization: API_KEY,
-    } as AxiosRequestHeaders;
-  }
-  return request;
 });
 
 axiosInstance.interceptors.response.use(

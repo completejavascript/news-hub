@@ -37,3 +37,10 @@ pnpm build
 ```sh
 pnpm lint
 ```
+
+## NewsAPI key
+
+The key never goes into the browser bundle.
+
+- Local dev: put `NEWS_API_KEY=...` in `.env` (git-ignored). The Vite dev server proxies `/api/*` to NewsAPI and adds the key.
+- Production (Cloudflare Pages): add `NEWS_API_KEY` as a secret in Settings > Variables and Secrets. The Pages Function `functions/api/[url].js` adds the key, only allows `top-headlines`, `top-headlines/sources` and `everything`, and caches answers for 5 minutes.
